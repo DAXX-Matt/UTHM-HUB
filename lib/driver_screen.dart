@@ -10,6 +10,7 @@ import 'app_theme.dart';
 import 'ride_service.dart';
 import 'ride_history_screen.dart';
 import 'chat_screen.dart';
+import 'app_bottom_bar.dart';
 
 class DriverScreen extends StatefulWidget {
   const DriverScreen({super.key});
@@ -156,8 +157,8 @@ class _DriverScreenState extends State<DriverScreen> {
                 ),
                 if (fare != null)
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
                       color: AppColors.accent.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
@@ -193,8 +194,8 @@ class _DriverScreenState extends State<DriverScreen> {
       children: [
         Container(
           padding: const EdgeInsets.all(4),
-          decoration:
-              BoxDecoration(color: color.withValues(alpha: 0.12), shape: BoxShape.circle),
+          decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12), shape: BoxShape.circle),
           child: Icon(icon, size: 12, color: color),
         ),
         const SizedBox(width: 10),
@@ -203,7 +204,8 @@ class _DriverScreenState extends State<DriverScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(label,
-                  style: const TextStyle(fontSize: 10.5, color: AppColors.grey)),
+                  style:
+                      const TextStyle(fontSize: 10.5, color: AppColors.grey)),
               Text(value,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -269,6 +271,7 @@ class _DriverScreenState extends State<DriverScreen> {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
+        bottomNavigationBar: const AppBottomBar(current: AppTab.none),
         backgroundColor: AppColors.bg,
         appBar: AppBar(
           title: const Text('Driver Hub'),
@@ -314,8 +317,8 @@ class _DriverScreenState extends State<DriverScreen> {
           return !rejected.contains(myUid);
         }).toList();
         if (rides.isEmpty) {
-          return _emptyRides(Iconsax.notification,
-              'No ride requests', 'New passenger requests will appear here.');
+          return _emptyRides(Iconsax.notification, 'No ride requests',
+              'New passenger requests will appear here.');
         }
         return ListView.builder(
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
@@ -398,8 +401,8 @@ class _DriverScreenState extends State<DriverScreen> {
               children: [
                 // live location status chip
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 10, vertical: 7),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                   decoration: BoxDecoration(
                     color: (live ? AppColors.online : AppColors.grey)
                         .withValues(alpha: 0.1),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:iconsax/iconsax.dart';
 import 'app_theme.dart';
+import 'cloud_functions.dart';
 
 /// Set a new password after the email OTP has been verified.
 /// The actual password change happens in our Cloud Function, which
@@ -19,9 +20,7 @@ class EmailResetPasswordScreen extends StatefulWidget {
 }
 
 class _EmailResetPasswordScreenState extends State<EmailResetPasswordScreen> {
-  // URL of the deployed Cloud Function (see deployment steps).
-  static const _functionUrl =
-      'https://resetpasswordwithotp-7k5wm7bw5q-uc.a.run.app';
+  static const _functionUrl = CloudFunctions.resetPasswordWithOtp;
 
   final _formKey = GlobalKey<FormState>();
   final _newPassword = TextEditingController();

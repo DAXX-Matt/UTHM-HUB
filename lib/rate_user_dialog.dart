@@ -3,8 +3,6 @@ import 'package:iconsax/iconsax.dart';
 import 'app_theme.dart';
 import 'firestore_service.dart';
 
-/// Star-rating dialog. Submitting twice for the same person just
-/// updates your previous review (no double counting).
 Future<void> showRatingDialog(
   BuildContext context, {
   required String targetUid,

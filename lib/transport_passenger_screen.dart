@@ -9,6 +9,7 @@ import 'ride_service.dart';
 import 'ride_status_screen.dart';
 import 'ride_history_screen.dart';
 import 'ui_helper.dart';
+import 'app_bottom_bar.dart';
 
 class TransportPassengerScreen extends StatefulWidget {
   const TransportPassengerScreen({super.key});
@@ -249,6 +250,7 @@ class _TransportPassengerScreenState extends State<TransportPassengerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const AppBottomBar(current: AppTab.none),
       appBar: AppBar(
         title: const Text('Book a Ride'),
         actions: [

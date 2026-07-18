@@ -11,6 +11,7 @@ import 'product_detail_screen.dart';
 import 'saved_items_screen.dart';
 import 'responsive.dart';
 import 'ui_helper.dart';
+import 'app_bottom_bar.dart';
 
 class MarketplaceScreen extends StatefulWidget {
   const MarketplaceScreen({super.key});
@@ -58,6 +59,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const AppBottomBar(current: AppTab.none),
       backgroundColor: AppColors.bg,
       appBar: AppBar(
         title: const Text('Marketplace'),

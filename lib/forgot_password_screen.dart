@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'app_theme.dart';
@@ -29,10 +28,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
     try {
-      final otp = (Random().nextInt(900000) + 100000).toString();
-      await _auth.saveOtpToFirestore(_email.text.trim(), otp);
-      await _auth.sendOtpViaEmail(
-          email: _email.text.trim(), otp: otp, expiryTime: '5 minutes');
+      await _auth.requestPasswordOtp(_email.text.trim());
       if (!mounted) return;
       Navigator.push(
         context,

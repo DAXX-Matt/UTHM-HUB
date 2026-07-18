@@ -11,6 +11,7 @@ import 'chat_screen.dart';
 import 'ui_helper.dart';
 import 'add_lost_found_screen.dart';
 import 'photo_view_screen.dart';
+import 'app_bottom_bar.dart';
 
 class LostFoundScreen extends StatelessWidget {
   const LostFoundScreen({super.key});
@@ -24,6 +25,7 @@ class LostFoundScreen extends StatelessWidget {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
+        bottomNavigationBar: const AppBottomBar(current: AppTab.none),
         backgroundColor: AppColors.bg,
         appBar: AppBar(
           title: const Text('Lost & Found'),

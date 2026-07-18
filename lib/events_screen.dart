@@ -10,6 +10,7 @@ import 'firestore_service.dart';
 import 'ui_helper.dart';
 import 'add_event_screen.dart';
 import 'photo_view_screen.dart';
+import 'app_bottom_bar.dart';
 
 class EventsScreen extends StatelessWidget {
   const EventsScreen({super.key});
@@ -20,6 +21,7 @@ class EventsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = FirestoreService();
     return Scaffold(
+      bottomNavigationBar: const AppBottomBar(current: AppTab.none),
       backgroundColor: AppColors.bg,
       appBar: AppBar(title: const Text('Campus Events')),
       body: StreamBuilder<QuerySnapshot>(

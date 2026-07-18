@@ -7,6 +7,7 @@ import 'package:iconsax/iconsax.dart';
 import 'app_theme.dart';
 import 'firestore_service.dart';
 import 'product_detail_screen.dart';
+import 'app_bottom_bar.dart';
 
 /// Lists the products the current user has bookmarked from the Marketplace.
 /// Reads the `savedProducts` array on the user document, then streams each
@@ -20,6 +21,7 @@ class SavedItemsScreen extends StatelessWidget {
     final store = FirestoreService();
 
     return Scaffold(
+      bottomNavigationBar: const AppBottomBar(current: AppTab.saved),
       backgroundColor: AppColors.bg,
       appBar: AppBar(title: const Text('Saved Items')),
       body: StreamBuilder<DocumentSnapshot>(

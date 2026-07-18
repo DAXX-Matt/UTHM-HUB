@@ -63,6 +63,9 @@ flutter:
     - assets/images/logo.png
     - assets/images/splash_logo.png
     - assets/images/chat.png
+    - assets/images/home.png
+    - assets/images/shape.png
+    - assets/images/add.png
     - assets/images/marketplace.png
     - assets/images/services.png
     - assets/images/transport.png

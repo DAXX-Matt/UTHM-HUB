@@ -1,0 +1,12 @@
+# Copy this file to android/key.properties and fill in your real values.
+# key.properties and the .jks file must NEVER be committed to git.
+#
+# Create a keystore first:
+#   keytool -genkey -v -keystore ~/uthm-hub-release.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias uthm-hub
+#
+storePassword=your_store_password
+keyPassword=your_key_password
+keyAlias=uthm-hub
+# Absolute path to the .jks file, or path relative to android/app/
+storeFile=/absolute/path/to/uthm-hub-release.jks

@@ -4,7 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'app_user.dart';
 import 'firestore_service.dart';
-import 'dart:math';
+import 'cloud_functions.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
@@ -384,61 +384,49 @@ class AuthService {
     return e.message ?? 'Database error';
   }
 
-  String generateOtp() {
-    var rnd = Random();
-    var next = rnd.nextDouble() * 1000000;
-    while (next < 100000) {
-      next *= 10;
+  // Ask the server to generate a code and email it. The code itself,
+  // the EmailJS keys, and the rate limiting all live in the Cloud
+  // Function — none of it is in the app.
+  Future<void> requestPasswordOtp(String email) async {
+    late final http.Response res;
+    try {
+      res = await http.post(
+        Uri.parse(CloudFunctions.sendPasswordOtp),
+        headers: {'Content-Type': 'application/json'},
+        body: json.encode({'email': email.trim()}),
+      );
+    } catch (_) {
+      throw AuthException('Network error. Check your connection and try again.');
     }
-    return next.toInt().toString();
+    if (res.statusCode == 200) return;
+    throw AuthException(_functionError(res, 'Could not send the code.'));
   }
 
-  // Simpan kod OTP dalam Firestore (untuk reset via email)
-  Future<void> saveOtpToFirestore(String email, String otp) async {
-    await FirebaseFirestore.instance.collection('otps').doc(email).set({
-      'code': otp,
-      'expiry': DateTime.now().add(const Duration(minutes: 5)),
-    });
-  }
-
-  Future<void> sendOtpViaEmail(
-      {required String email,
-      required String otp,
-      required String expiryTime}) async {
-    final url = Uri.parse('https://api.emailjs.com/api/v1.0/email/send');
-
-    final response = await http.post(
-      url,
-      headers: {'Content-Type': 'application/json'},
-      body: json.encode({
-        'service_id': 'service_9gf44s8',
-        'template_id': 'template_u6jqnyl',
-        'user_id': 'swfBwbcgMoxxCEeHR',
-        'accessToken': 'f3VcLJGxD0E_gTcLuHBjt',
-        'template_params': {
-          'email': email,
-          'passcode': otp,
-          'time': expiryTime,
-        },
-      }),
-    );
-
-    if (response.statusCode != 200) {
-      throw AuthException('Gagal menghantar e-mel: ${response.body}');
+  // Check a code without consuming it, so the UI can move on to the
+  // new-password screen. The server re-checks it again on reset.
+  Future<bool> verifyPasswordOtp(String email, String code) async {
+    late final http.Response res;
+    try {
+      res = await http.post(
+        Uri.parse(CloudFunctions.verifyPasswordOtp),
+        headers: {'Content-Type': 'application/json'},
+        body: json.encode({'email': email.trim(), 'otp': code.trim()}),
+      );
+    } catch (_) {
+      throw AuthException('Network error. Check your connection and try again.');
     }
+    if (res.statusCode == 200) return true;
+    if (res.statusCode == 400 || res.statusCode == 429) return false;
+    throw AuthException(_functionError(res, 'Could not verify the code.'));
   }
 
-  Future<bool> verifyOtp(String email, String inputCode) async {
-    final doc = await FirebaseFirestore.instance
-        .collection('otps')
-        .doc(email.trim())
-        .get();
-    if (!doc.exists) return false;
-    final data = doc.data()!;
-    final savedCode = data['code']?.toString();
-    final expiry = (data['expiry'] as Timestamp?)?.toDate();
-    return savedCode == inputCode &&
-        expiry != null &&
-        DateTime.now().isBefore(expiry);
+  // Pull a human-readable message out of a Cloud Function response.
+  String _functionError(http.Response res, String fallback) {
+    try {
+      final body = json.decode(res.body) as Map<String, dynamic>;
+      final msg = body['error'];
+      if (msg is String && msg.isNotEmpty) return msg;
+    } catch (_) {}
+    return fallback;
   }
 }

@@ -57,9 +57,7 @@ class _SignupScreenState extends State<SignupScreen> {
   Future<void> _signup() async {
     if (!_formKey.currentState!.validate()) return;
     await _run(() => _auth.signUp(
-        email: _email.text,
-        password: _password.text,
-        name: _name.text.trim()));
+        email: _email.text, password: _password.text, name: _name.text.trim()));
   }
 
   @override
@@ -76,117 +74,119 @@ class _SignupScreenState extends State<SignupScreen> {
         asset: 'assets/images/bg_auth.png',
         scrim: Colors.white.withValues(alpha: 0.86),
         child: SafeArea(
-        child: FadeSlideIn(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(28, 4, 28, 28),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const BrandHeader(),
-                  const SizedBox(height: 30),
-                  Text(
-                    'Create account',
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.darkBlue,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  const Text('Join the UTHM Hub community for free',
-                      style: TextStyle(color: AppColors.grey, fontSize: 14)),
-                  const SizedBox(height: 26),
-                  OutlinedButton(
-                    onPressed:
-                        _loading ? null : () => _run(_auth.signInWithGoogle),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset('assets/images/google.webp',
-                            height: 20, width: 20),
-                        const SizedBox(width: 10),
-                        Text('Sign up with Google',
-                            style: GoogleFonts.plusJakartaSans(
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.text)),
-                      ],
-                    ),
-                  ),
-                  _orDivider('Or register with email'),
-                  _label('Full Name'),
-                  TextFormField(
-                    controller: _name,
-                    textCapitalization: TextCapitalization.words,
-                    validator: (v) => Validators.notEmpty(v, 'Name'),
-                    decoration: const InputDecoration(
-                        hintText: 'Ahmad bin Ali',
-                        prefixIcon: Icon(Iconsax.user)),
-                  ),
-                  const SizedBox(height: 18),
-                  _label('Email'),
-                  TextFormField(
-                    controller: _email,
-                    keyboardType: TextInputType.emailAddress,
-                    validator: Validators.email,
-                    decoration: const InputDecoration(
-                        hintText: 'name@student.uthm.edu.my',
-                        prefixIcon: Icon(Iconsax.sms)),
-                  ),
-                  const SizedBox(height: 18),
-                  _label('Password'),
-                  TextFormField(
-                    controller: _password,
-                    obscureText: _obscure,
-                    validator: Validators.password,
-                    decoration: InputDecoration(
-                      hintText: 'Minimum 6 characters',
-                      prefixIcon: const Icon(Iconsax.lock),
-                      suffixIcon: IconButton(
-                        icon: Icon(_obscure ? Iconsax.eye_slash : Iconsax.eye),
-                        onPressed: () => setState(() => _obscure = !_obscure),
+          child: FadeSlideIn(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(28, 4, 28, 28),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const BrandHeader(),
+                    const SizedBox(height: 30),
+                    Text(
+                      'Create account',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.darkBlue,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 28),
-                  GradientButton(
-                    label: 'Create Account',
-                    loading: _loading,
-                    onPressed: _loading ? null : _signup,
-                  ),
-                  const SizedBox(height: 26),
-                  Center(
-                    child: GestureDetector(
-                      onTap: () => Navigator.pushReplacement(
-                          context, fadeRoute(const LoginScreen())),
-                      child: RichText(
-                        text: TextSpan(
-                          style: const TextStyle(
-                              color: AppColors.grey, fontSize: 14),
-                          children: [
-                            const TextSpan(text: 'Already have an account?  '),
-                            TextSpan(
-                              text: 'Sign In',
+                    const SizedBox(height: 6),
+                    const Text('Join the UTHM Hub community for free',
+                        style: TextStyle(color: AppColors.grey, fontSize: 14)),
+                    const SizedBox(height: 26),
+                    OutlinedButton(
+                      onPressed:
+                          _loading ? null : () => _run(_auth.signInWithGoogle),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset('assets/images/google.webp',
+                              height: 20, width: 20),
+                          const SizedBox(width: 10),
+                          Text('Sign up with Google',
                               style: GoogleFonts.plusJakartaSans(
-                                color: AppColors.accent,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 14,
-                              ),
-                            ),
-                          ],
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.text)),
+                        ],
+                      ),
+                    ),
+                    _orDivider('Or register with email'),
+                    _label('Full Name'),
+                    TextFormField(
+                      controller: _name,
+                      textCapitalization: TextCapitalization.words,
+                      validator: (v) => Validators.notEmpty(v, 'Name'),
+                      decoration: const InputDecoration(
+                          hintText: 'Ahmad bin Ali',
+                          prefixIcon: Icon(Iconsax.user)),
+                    ),
+                    const SizedBox(height: 18),
+                    _label('Email'),
+                    TextFormField(
+                      controller: _email,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: Validators.email,
+                      decoration: const InputDecoration(
+                          hintText: 'name@student.uthm.edu.my',
+                          prefixIcon: Icon(Iconsax.sms)),
+                    ),
+                    const SizedBox(height: 18),
+                    _label('Password'),
+                    TextFormField(
+                      controller: _password,
+                      obscureText: _obscure,
+                      validator: Validators.password,
+                      decoration: InputDecoration(
+                        hintText: 'Minimum 6 characters',
+                        prefixIcon: const Icon(Iconsax.lock),
+                        suffixIcon: IconButton(
+                          icon:
+                              Icon(_obscure ? Iconsax.eye_slash : Iconsax.eye),
+                          onPressed: () => setState(() => _obscure = !_obscure),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 28),
+                    GradientButton(
+                      label: 'Create Account',
+                      loading: _loading,
+                      onPressed: _loading ? null : _signup,
+                    ),
+                    const SizedBox(height: 26),
+                    Center(
+                      child: GestureDetector(
+                        onTap: () => Navigator.pushReplacement(
+                            context, fadeRoute(const LoginScreen())),
+                        child: RichText(
+                          text: TextSpan(
+                            style: const TextStyle(
+                                color: AppColors.grey, fontSize: 14),
+                            children: [
+                              const TextSpan(
+                                  text: 'Already have an account?  '),
+                              TextSpan(
+                                text: 'Sign In',
+                                style: GoogleFonts.plusJakartaSans(
+                                  color: AppColors.accent,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
-        ),
     );
   }
 
@@ -197,8 +197,7 @@ class _SignupScreenState extends State<SignupScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Text(text,
-                style:
-                    const TextStyle(color: AppColors.grey, fontSize: 12.5)),
+                style: const TextStyle(color: AppColors.grey, fontSize: 12.5)),
           ),
           const Expanded(child: Divider()),
         ]),

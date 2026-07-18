@@ -9,6 +9,7 @@ import 'firestore_service.dart';
 import 'product_detail_screen.dart';
 import 'add_product_screen.dart';
 import 'ui_helper.dart';
+import 'app_bottom_bar.dart';
 
 /// Manage the current user's own marketplace listings: mark sold/available,
 /// delete, or open the full detail page.
@@ -21,6 +22,7 @@ class MyListingsScreen extends StatelessWidget {
     final uid = FirebaseAuth.instance.currentUser!.uid;
 
     return Scaffold(
+      bottomNavigationBar: const AppBottomBar(current: AppTab.none),
       backgroundColor: AppColors.bg,
       appBar: AppBar(title: const Text('My Listings')),
       body: StreamBuilder<QuerySnapshot>(
@@ -42,8 +44,8 @@ class MyListingsScreen extends StatelessWidget {
           return ListView.builder(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 90),
             itemCount: docs.length,
-            itemBuilder: (context, i) => _tile(
-                context, store, docs[i].id, docs[i].data() as Map<String, dynamic>),
+            itemBuilder: (context, i) => _tile(context, store, docs[i].id,
+                docs[i].data() as Map<String, dynamic>),
           );
         },
       ),
@@ -170,8 +172,8 @@ class MyListingsScreen extends StatelessWidget {
                       await store.markProductSold(id, !isSold);
                     } catch (e) {
                       if (context.mounted) {
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(SnackBar(content: Text('Failed: $e')));
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Failed: $e')));
                       }
                     }
                   },

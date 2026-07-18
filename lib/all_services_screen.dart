@@ -7,6 +7,7 @@ import 'app_theme.dart';
 import 'app_user.dart';
 import 'firestore_service.dart';
 import 'service_provider_screen.dart';
+import 'app_bottom_bar.dart';
 
 class AllServicesScreen extends StatefulWidget {
   const AllServicesScreen({super.key});
@@ -82,6 +83,7 @@ class _AllServicesScreenState extends State<AllServicesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: const AppBottomBar(current: AppTab.none),
       backgroundColor: AppColors.bg,
       appBar: AppBar(title: const Text('Services')),
       body: Column(

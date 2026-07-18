@@ -10,6 +10,7 @@ import 'app_user.dart';
 import 'firestore_service.dart';
 import 'ui_helper.dart';
 import 'chat_screen.dart';
+import 'app_bottom_bar.dart';
 
 class ChatListScreen extends StatefulWidget {
   const ChatListScreen({super.key});
@@ -95,6 +96,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
     final uid = FirebaseAuth.instance.currentUser!.uid;
 
     return Scaffold(
+      bottomNavigationBar: const AppBottomBar(current: AppTab.chats),
       backgroundColor: AppColors.bg,
       appBar: AppBar(
         title: const Text('Messages'),

@@ -7,6 +7,7 @@ import 'app_theme.dart';
 import 'firestore_service.dart';
 import 'ui_helper.dart';
 import 'add_service_screen.dart';
+import 'app_bottom_bar.dart';
 
 class MyServicesScreen extends StatelessWidget {
   final FirestoreService _store = FirestoreService();
@@ -32,6 +33,7 @@ class MyServicesScreen extends StatelessWidget {
     }
 
     return Scaffold(
+      bottomNavigationBar: const AppBottomBar(current: AppTab.none),
       backgroundColor: AppColors.bg,
       appBar: AppBar(title: const Text('My Services')),
       body: StreamBuilder<QuerySnapshot>(

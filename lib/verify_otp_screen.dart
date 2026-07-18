@@ -39,7 +39,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
     }
     setState(() => _loading = true);
     try {
-      final isValid = await _auth.verifyOtp(widget.email, code);
+      final isValid = await _auth.verifyPasswordOtp(widget.email, code);
       if (!mounted) return;
 
       if (!isValid) {

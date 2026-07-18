@@ -12,6 +12,7 @@ import 'favorites_screen.dart';
 import 'user_management_screen.dart';
 import 'ride_history_screen.dart';
 import 'my_listings_screen.dart';
+import 'app_bottom_bar.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -22,6 +23,7 @@ class ProfileScreen extends StatelessWidget {
     final store = FirestoreService();
 
     return Scaffold(
+      bottomNavigationBar: const AppBottomBar(current: AppTab.profile),
       backgroundColor: AppColors.bg,
       body: StreamBuilder<AppUser?>(
         stream: store.userStream(uid),
@@ -363,11 +365,14 @@ class ProfileScreen extends StatelessWidget {
                       child: _tile(
                           context,
                           Iconsax.logout,
-                          Colors.red,
+                          BrandColors.danger,
                           'Logout',
                           'Sign out from this device',
                           () => _logout(context),
-                          titleColor: Colors.red,
+                          titleColor: BrandColors.danger,
+                          // Only this tile keeps a colour wash, so signing
+                          // out stays visually distinct from the rest.
+                          tint: true,
                           asset: 'assets/images/icons8-log-out-100.png'),
                     ),
                     const SizedBox(height: 22),
@@ -530,30 +535,38 @@ class ProfileScreen extends StatelessWidget {
         child: child,
       );
 
-  Widget _iconTile(IconData icon, Color color, [String? asset]) => Container(
+  /// Matches the dashboard main menu: a soft blue tile with the PNG shown in
+  /// its natural colours. Set [tint] for destructive actions (logout), which
+  /// keeps the red wash so it stays visually distinct.
+  Widget _iconTile(IconData icon, Color color,
+          [String? asset, bool tint = false]) =>
+      Container(
         height: 40,
         width: 40,
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
+          color: tint
+              ? color.withValues(alpha: 0.12)
+              : BrandColors.tileBg,
           borderRadius: BorderRadius.circular(12),
         ),
         child: asset == null
-            ? Icon(icon, color: color, size: 20)
+            ? Icon(icon, color: tint ? color : BrandColors.blueLight, size: 20)
             : Padding(
                 padding: const EdgeInsets.all(9),
                 child: Image.asset(asset,
-                    color: color,
+                    color: tint ? color : null,
                     fit: BoxFit.contain,
-                    errorBuilder: (c, e, st) =>
-                        Icon(icon, color: color, size: 20)),
+                    errorBuilder: (c, e, st) => Icon(icon,
+                        color: tint ? color : BrandColors.blueLight,
+                        size: 20)),
               ),
       );
 
   Widget _tile(BuildContext context, IconData icon, Color color, String title,
           String subtitle, VoidCallback onTap,
-          {Color? titleColor, String? asset}) =>
+          {Color? titleColor, String? asset, bool tint = false}) =>
       ListTile(
-        leading: _iconTile(icon, color, asset),
+        leading: _iconTile(icon, color, asset, tint),
         title: Text(title,
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w600,

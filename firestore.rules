@@ -14,8 +14,11 @@ service cloud.firestore {
     }
 
     // ---------- OTP (forgot password - belum login) ----------
+    // Reset codes are created, read, and deleted only by the Cloud
+    // Functions (Admin SDK bypasses these rules). No client may touch
+    // this collection, so codes can't be read or overwritten directly.
     match /otps/{email} {
-      allow read, write: if true;
+      allow read, write: if false;
     }
 
     // ---------- USERS ----------
