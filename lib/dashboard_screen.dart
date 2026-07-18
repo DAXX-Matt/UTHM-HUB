@@ -31,7 +31,7 @@ class AppIcons {
   static const services = 'assets/images/services.png';
   static const transport = 'assets/images/transport.png';
   static const lostFound = 'assets/images/search.png';
-  static const events = 'assets/images/icon_events.png'; // add this file
+  static const events = 'assets/images/icon_events.png';
   static const driver = 'assets/images/driver_hub.png';
   static const myServices = 'assets/images/my_services.png';
 
@@ -40,7 +40,6 @@ class AppIcons {
 
   static const logo = 'assets/images/logo.png';
 }
-// Bottom-bar and create-sheet icons live in app_bottom_bar.dart (BarIcons).
 
 class _MenuItem {
   final String title;

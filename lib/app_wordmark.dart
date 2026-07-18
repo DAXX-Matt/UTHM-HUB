@@ -2,12 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_theme.dart';
 
-/// The UTHM Hub brand lockup.
-///
-/// Follows the myBCA wordmark idea: the first word in a light weight, the
-/// second in a heavy weight, so the name reads as a logo rather than plain
-/// text. A rounded logo badge sits to the left.
-///
 /// Swap [logoAsset] to change the badge image; the app falls back to a
 /// lettermark tile if the image is missing, so it never crashes.
 class AppWordmark extends StatelessWidget {
@@ -63,10 +57,12 @@ class AppWordmark extends StatelessWidget {
         ],
         // Baseline-aligned so the two weights sit perfectly level.
         Text.rich(
-          TextSpan(children: [
-            TextSpan(text: 'UTHM ', style: light),
-            TextSpan(text: 'HUB', style: heavy),
-          ]),
+          TextSpan(
+            children: [
+              TextSpan(text: 'UTHM ', style: light),
+              TextSpan(text: 'HUB', style: heavy),
+            ],
+          ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
